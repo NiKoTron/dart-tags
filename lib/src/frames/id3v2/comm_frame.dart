@@ -30,7 +30,7 @@ class COMMFrame extends ID3V2Frame<Comment> {
     final lang = latin1.decode(data.sublist(0, 3));
     final splitIndex = enc is UTF16
         ? indexOfSplitPattern(data, [0x00, 0x00], 3)
-        : data.indexOf(0x00);
+        : data.indexOf(0x00, 3);
     final description =
         splitIndex < 0 ? '' : enc.decode(data.sublist(3, splitIndex));
     final offset = splitIndex + (enc is UTF16 ? 2 : 1);
